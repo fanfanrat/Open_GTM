@@ -1,35 +1,50 @@
-# Open_GTM / GTM OS
+# GTM OS
 
 A browser-based planning tool for go-to-market and supply operations teams.
 
+[中文说明](README.zh-CN.md) · [Business rules](docs/BUSINESS_LOGIC.md) · [Roadmap](ROADMAP.md)
+
 ## Why I started this
 
-I started out tracking orders and deliveries, then moved into supply requests, channel demand planning and country-level planning. Much of the daily work still happened in Excel.
+I started my career tracking orders and deliveries. Later, I moved into supply requests, channel demand planning and country-level planning. The tools changed surprisingly little: most of the day-to-day work still happened in Excel.
 
-A KAM updates a sales tracker, a planner consolidates the PSI, a regional team sends a capacity plan, and someone checks whether the country is on track to meet its monthly target. These files describe the same business, but rarely talk to one another.
+A KAM updates a sales tracker, a planner consolidates the PSI, another team sends a capacity plan, and someone checks whether the country is still on track to meet its monthly target. All of these files describe the same business, but they rarely talk to one another.
 
-This project is my attempt to connect those workflows. It is not intended to replace SAP or another ERP. It focuses on the planning, coordination and follow-up around formal business records.
+GTM OS is my attempt to connect those workflows in a single tool. It is not intended to replace SAP or any other ERP. Orders, inventory transactions and financial records should remain in the systems that own them. The work around those records — forecasts, supply requests, allocation and follow-up — is what this project focuses on.
 
 ## Try it
 
-Download `index.html` and open it in a modern browser. No backend installation is needed for this prototype. The workspace contains fictional data.
+Download the repository and open `index.html` in Chrome or Edge. No server, account or installation is required. The demo comes with fictional products, channels and orders. Changes are saved in browser storage when available.
 
-## What is included
+**Please use synthetic data only.** This is a prototype, not a secure enterprise environment.
 
-- Rolling 17-week PSI, with an extended 26-week planning horizon.
-- Monthly SI and SO targets and actual achievement.
-- Spreadsheet import, mapping, validation and reusable templates.
-- Monthly M+3 supply requests and weekly capacity feedback.
-- Channel allocation and capacity-to-delivery planning.
-- PO intake, schedule lines, push lists and shipment follow-up.
-- Weekly S&OP, forecast accuracy and exception management.
+![Supply planning workspace](screenshots/supply-planning.png)
 
-## Current status
+## What is in the current prototype (v0.3)
 
-v0.4 is a browser-based prototype, not a production system. ERP references are recorded manually. No SAP or warehouse connection, authentication or shared database is included. Please use fictional data only.
+| Area | Workflow |
+| --- | --- |
+| Country overview / Annual BP | Monthly sell-in and sell-out against business plan; latest estimate and gaps |
+| Data Hub | Paste or upload spreadsheets, map columns and SKUs, review changes, then import |
+| Demand & PSI | Rolling 17-week channel plans, inventory, DOS, order intentions and forecasts |
+| Supply planning | M+3 requests, weekly capacity feedback, configurable lead time and monthly shortages |
+| Supply allocation / Orders | Allocate supply, track PO, schedule lines, deliveries and shipment status |
+| S&OP / Accuracy / SMR | Weekly plan snapshots, forecast comparison, sales reporting and exceptions |
 
-The project is intended for open-source release. A license has not yet been selected; this repository is still a private working draft.
+See the [business rules](docs/BUSINESS_LOGIC.md) for definitions and assumptions. The [original PRD](docs/PRD-v0.1-zh.md) is a design document, not a list of implemented features; [later changes](CHANGELOG.md) are recorded separately.
 
-Feedback on business rules, anonymized synthetic examples and code improvements is welcome.
+## Current limitations
 
-See [the changelog](CHANGELOG.md) for recent changes.
+The application is a single HTML file with JavaScript and browser storage. There is no backend, real authentication, concurrent editing, transactional database or ERP integration. Spreadsheet recognition is rule-based and supports a limited set of layouts. The planning calendar and data are fixed demo examples (December 2026 and Q1 2027). Weekly-to-monthly aggregation uses the ISO week's Thursday; production deployments need a business calendar and proper date-level actuals. Capacity shortfalls, order matching and revenue estimates are simplified.
+
+The next step is to separate the calculation engine from the UI and test the business rules independently before introducing a database.
+
+## Feedback and contributions
+
+Feedback from planners, KAMs, fulfillment teams and developers is equally welcome. If a business rule looks wrong, an example with fictional numbers is often more useful than a feature request. Please do not share employer-owned spreadsheets, customer data or internal system documentation.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+This is a pre-publication package. The maintainer has not yet selected a license. Do not treat it as an openly licensed release until a license has been added and the public release approved.

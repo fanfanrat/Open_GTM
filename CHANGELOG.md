@@ -1,34 +1,19 @@
 # Changelog
 
-## v0.4.1 — PO/SKU tree and post-push SO recording
+## v0.3 — Capacity planning
+- Monthly M+1/M+2/M+3 supply requests and snapshots.
+- Weekly capacity feedback with configurable capacity-to-SI lead time.
+- Monthly shortage view, capacity import and planned delivery-to-order matching.
+- Q1 2027 SI outlook.
 
-- Group fulfillment by customer PO and SKU, with expandable planned schedule lines and unmatched balances.
-- Allow supply matching and stock verification before a SAP sales order exists.
-- Record the SO only after push, on the corresponding fulfillment fragment; record ERP SL if available.
-- Preserve quantity conservation and PSI linkage through partial fulfillment and POD.
-- Tested all 13 main modules and post-push SO/DN/PGI/POD transitions in Chromium.
+## v0.2 — Spreadsheet integration and BP
+- Data Hub: three supported spreadsheet layouts, mapping, validation, templates and import history.
+- Annual BP: monthly SI/SO targets, actuals, latest estimates and gaps.
 
-## v0.4.0 — Order fulfillment prototype
+## v0.1 — Initial prototype
+- Order tracker, supply allocation, demand planning, PSI, S&OP, planning accuracy, SMR and exceptions.
 
-- Added PO intake and pending SO queues.
-- Added supply matching and schedule confirmation at quantity-fragment level.
-- Distinguished planned supply from manually verified warehouse stock.
-- Added daily push list, DN, PGI, ETA and POD recording.
-- Added shortage escalation and fulfillment event history.
-- Preserved the existing PSI, capacity, BP and data import workflows.
-
-Tested in Chromium: all 13 main modules load; SO recording does not duplicate demand; supply matching preserves projected SI and PO quantities; POD shifts expected SI to actual SI; blocked orders and future capacity cannot be pushed or verified as current stock.
-
-Limitations: synthetic fixed W49 calendar; manual ERP evidence; browser storage only; no physical warehouse ledger, production permissions, cancellation workflow, or automatic SAP writeback. Imported actual SI remains authoritative over recorded POD. No license selected yet.
-
-## v0.3.0
-
-Monthly supply requests, regional capacity feedback, lead time mapping, and supply gaps.
-
-## v0.2.0
-
-Spreadsheet mapping and monthly BP management.
-
-## v0.1.0
-
-Initial PSI, demand, supply allocation, fulfillment and S&OP prototype.
+## Publication preparation (unreleased)
+- Package current v0.3 HTML without changing its calculation logic.
+- Add documentation, contribution guidance, screenshots and example inputs.
+- License and public release pending maintainer review.
