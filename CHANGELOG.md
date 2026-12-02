@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.2 — Customer PO import
+
+- Added a Customer PO intake tab to Data Hub for local PDF text extraction and pasted text.
+- Review PO reference, channel, SKU mapping, quantities, requested delivery dates and optional prices before commit.
+- Block duplicate PO/SKU combinations, invalid dates or quantities and mismatched extracted totals.
+- Create unmatched PO/SKU records only; no ERP SO or supply allocation is created.
+- Keep extracted text and reviewed rows in the local import history.
+- Text-layer reader supports a limited set of PDF formats; scanned or complex PDFs require manual entry. No OCR or external AI service is included.
+
 ## v0.3 — Capacity planning
 - Monthly M+1/M+2/M+3 supply requests and snapshots.
 - Weekly capacity feedback with configurable capacity-to-SI lead time.
