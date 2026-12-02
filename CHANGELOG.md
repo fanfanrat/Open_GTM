@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.1 — PO/SKU tree and post-push SO recording
+
+- Group fulfillment by customer PO and SKU, with expandable planned schedule lines and unmatched balances.
+- Allow supply matching and stock verification before a SAP sales order exists.
+- Record the SO only after push, on the corresponding fulfillment fragment; record ERP SL if available.
+- Preserve quantity conservation and PSI linkage through partial fulfillment and POD.
+- Tested all 13 main modules and post-push SO/DN/PGI/POD transitions in Chromium.
+
 ## v0.4.0 — Order fulfillment prototype
 
 - Added PO intake and pending SO queues.
