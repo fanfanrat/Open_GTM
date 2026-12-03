@@ -20,7 +20,7 @@ Download the repository and open `index.html` in Chrome or Edge. No server, acco
 
 ![Supply planning workspace](screenshots/supply-planning.png)
 
-## What is in the current prototype (v0.3)
+## What is in the current prototype (v0.7)
 
 | Area | Workflow |
 | --- | --- |
@@ -29,13 +29,20 @@ Download the repository and open `index.html` in Chrome or Edge. No server, acco
 | Demand & PSI | Rolling 17-week channel plans, inventory, DOS, order intentions and forecasts |
 | Supply planning | M+3 requests, weekly capacity feedback, configurable lead time and monthly shortages |
 | Supply allocation / Orders | Allocate supply, track PO, schedule lines, deliveries and shipment status |
+| Product lifecycle / Trading Desk | Lifecycle BP, shared category trade fund, scenario simulation, draft PSI approval and post-promotion review |
+| Inventory / Commercial | Source inventory, allocation, product and customer-SKU mappings, weekly price and cost assumptions |
+| ERP Integration | Manual and local mock SO, ATP reconciliation, DN and goods issue, approval queue and audit |
 | S&OP / Accuracy / SMR | Weekly plan snapshots, forecast comparison, sales reporting and exceptions |
 
 See the [business rules](docs/BUSINESS_LOGIC.md) for definitions and assumptions. The [original PRD](docs/PRD-v0.1-zh.md) is a design document, not a list of implemented features; [later changes](CHANGELOG.md) are recorded separately.
 
+## Try the ERP mock
+
+Select **ERP Integration → Mock SAP**, then open the ready-to-push fragment in `PO-DEMO-008` in Order Tracker. Queue, approve, submit and reconcile a mock transaction. You can simulate partial ATP confirmation or a lost response. The prototype never connects to SAP. See [ERP integration notes](docs/ERP_INTEGRATION.md).
+
 ## Current limitations
 
-The application is a single HTML file with JavaScript and browser storage. There is no backend, real authentication, concurrent editing, transactional database or ERP integration. Spreadsheet recognition is rule-based and supports a limited set of layouts. The planning calendar and data are fixed demo examples (December 2026 and Q1 2027). Weekly-to-monthly aggregation uses the ISO week's Thursday; production deployments need a business calendar and proper date-level actuals. Capacity shortfalls, order matching and revenue estimates are simplified.
+The application is a single HTML file with JavaScript and browser storage. There is no backend, real authentication, concurrent editing, transactional database or live ERP integration. ERP tasks and documents are simulated locally; production authentication, durable idempotency, inbound sync and backorder reconfirmation are not implemented. Spreadsheet recognition is rule-based and supports a limited set of layouts. The planning calendar and data are fixed demo examples (December 2026 and Q1 2027). Weekly-to-monthly aggregation uses the ISO week's Thursday; production deployments need a business calendar and proper date-level actuals. Capacity shortfalls, order matching and revenue estimates are simplified.
 
 The next step is to separate the calculation engine from the UI and test the business rules independently before introducing a database.
 
@@ -47,4 +54,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This is a pre-publication package. The maintainer has not yet selected a license. Do not treat it as an openly licensed release until a license has been added and the public release approved.
+The source is publicly visible. A formal license has not yet been selected; public availability does not itself grant an open-source license.
