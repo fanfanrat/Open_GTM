@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.0 — Inventory, allocation and commercial planning
+
+- Added a multi-location inventory control tower, source lots, stock intake validation and movement history.
+- Linked physical stock, confirmed capacity, transfers and order fragments through shared source IDs.
+- Added route-specific lead times and deterministic allocation previews with configurable due-date, FIFO and channel priorities; confirmation creates planned schedule lines without duplicating residual supply.
+- Restricted physical stock verification to France warehouse sources; PGI and POD update the inventory position.
+- Added EAN-13 validation, channel-scoped customer SKU dictionary and effective-dated landed costs.
+- Added 2026/2027 weekly price and promotion calendars linked to rolling PSI and estimated SMR gross margin.
+- Frozen plan snapshots include route, inventory and commercial assumptions.
+- Prototype limitations: synthetic fixed calendar, whole-lot transfers only, no WMS/ERP integration, no automatic promotion demand uplift, no warehouse closing-balance forecast, no automatic old-browser-state migration. Route durations and costs are illustrative.
+
 ## v0.4.2 — Customer PO import
 
 - Added a Customer PO intake tab to Data Hub for local PDF text extraction and pasted text.
