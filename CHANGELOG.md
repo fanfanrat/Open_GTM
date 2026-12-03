@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.7.0 — ERP integration ready
+
+- Includes v0.6 product lifecycle cockpit, lifecycle targets, category trade fund, PSI-linked trading scenarios and post-promotion review.
+- Added ERP Integration Center, manual/mock modes, organization and material/customer mapping, local task queue and request/response audit.
+- Mock sales-order creation, ATP reconciliation, outbound delivery and goods issue; explicit approval and reconciliation are required.
+- Unknown outcomes must be queried by the original reference rather than blindly retried. Partial ATP confirmation retains the balance on the existing mock SO, releases its source quantity to unallocated stock and excludes it from projected SI and automatic matching.
+- Trading simulations cannot submit ERP transactions. Real SAP, credentials, server-side security, inbound sync, persistent transaction outbox and backorder reconfirmation remain future work.
+- Tested all 19 pages in Chromium and a 100-unit request with 80 units confirmed, lost response lookup, safe retry after rejection, DN, PGI and POD. Synthetic data only.
+
+## v0.6.0 — Product lifecycle and trading preview
+
+- Product lifecycle cockpit and weekly trading sheet, separate lifecycle BP, shared category fund, trading scenario simulation, approval into draft PSI and post-promotion review.
+- Country-to-product drill-down and independent simulation snapshots. Limited candidate enumeration and single-month simulation; no AI or real financial integration.
+
 ## v0.5.0 — Inventory, allocation and commercial planning
 
 - Added a multi-location inventory control tower, source lots, stock intake validation and movement history.
