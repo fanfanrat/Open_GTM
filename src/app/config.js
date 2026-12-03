@@ -1,0 +1,34 @@
+'use strict';
+const MARKET = Object.freeze({ id: 'FR', name: 'France', currency: 'EUR', symbol: '€', category: 'Smartphone', cycle: '2026-W49', baseDate: '2026-11-30', cutoff: '2026-12-02', historyWeeks: 8, forecastWeeks: 26 });
+const BASE_DAY = Date.parse(MARKET.baseDate + 'T00:00:00Z'), DAY_MS = 86400000;
+const KEY = 'gtmos-demo-v080-20261203';
+const PREVIOUS_KEY = 'gtmos-demo-v070-20261203';
+const channels = [{ id: 'A', name: 'Operator A', type: 'Operator' }, { id: 'B', name: 'Retailer B', type: 'Retail' }, { id: 'C', name: 'Distributor C', type: 'Distributor' }];
+const skus = [{ id: 'X1', name: 'Nova X · 256GB', price: 499, brand: 340, life: 'Growth' }, { id: 'X2', name: 'Nova X · 512GB', price: 599, brand: 410, life: 'Growth' }, { id: 'L1', name: 'Nova Lite · 128GB', price: 249, brand: 165, life: 'Mature' }, { id: 'P1', name: 'Nova Pro · 512GB', price: 799, brand: 550, life: 'Launch' }, { id: 'E1', name: 'Nova E · 128GB', price: 179, brand: 115, life: 'EOL' }];
+const navs = [['Overview', '◫', 'CONTROL TOWER'], ['Annual BP', '▥', ''], ['Product Trading', '◈', 'PRODUCT & CATEGORY'], ['Data Hub', '▤', 'DATA MANAGEMENT'], ['Order Tracker', '▤', 'EXECUTION'], ['Inventory', '▦', ''], ['Allocation Engine', '↔', ''], ['Supply & Allocation', '▦', ''], ['Supply Planning', '▦', ''], ['Demand Planning', '↗', 'PLANNING'], ['Commercial Calendar', '▤', ''], ['PSI Workspace', '▥', ''], ['S&OP Workspace', '◉', ''], ['Planning Accuracy', '◷', 'INTELLIGENCE'], ['SMR', '▧', ''], ['Exceptions', '⚑', ''], ['Product Master', '▤', 'SYSTEM'], ['ERP Integration', '↔', ''], ['Settings & Imports', '⚙', '']];
+const clone = x => JSON.parse(JSON.stringify(x));
+const key = (c, s, w) => `${c}|${s}|${w}`;
+const fmt = x => x == null ? '—' : Number(x).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+const dec = x => x == null ? '—' : Number(x).toFixed(1);
+const eur = x => x == null ? '—' : MARKET.symbol + fmt(x);
+const pct = x => x == null ? '—' : dec(x * 100) + '%';
+const esc = x => String(x ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const cname = c => channels.find(x => x.id === c)?.name || c;
+const sname = s => skus.find(x => x.id === s)?.name || s;
+const W = [];
+for (let i = -15; i <= 29; i++) {
+    let d = new Date(BASE_DAY + i * 7 * DAY_MS);
+    let t = new Date(d);
+    t.setUTCDate(t.getUTCDate() + 3);
+    let yr = t.getUTCFullYear();
+    let first = new Date(Date.UTC(yr, 0, 1));
+    let n = Math.ceil(((t - first) / 86400000 + 1) / 7);
+    W[i + 15] = `${yr}-W${String(n).padStart(2, '0')}`;
+}
+const week = w => W[w + 15] || 'Outside horizon';
+const short = w => week(w).slice(5);
+const future = Array.from({ length: MARKET.forecastWeeks }, (_, i) => i), past = Array.from({ length: MARKET.historyWeeks }, (_, i) => i - MARKET.historyWeeks);
+const allweeks = [...past, ...future];
+const rng = (a, b, c) => ((a * 97 + b * 31 + c * 13 + 7919) % 101 + 101) % 101;
+const now = () => new Date().toISOString();
+const jsArg = x => esc(JSON.stringify(String(x)));

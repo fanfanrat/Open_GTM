@@ -20,7 +20,7 @@ Download the repository and open `index.html` in Chrome or Edge. No server, acco
 
 ![Supply planning workspace](screenshots/supply-planning.png)
 
-## What is in the current prototype (v0.7)
+## What is in the current prototype (v0.8.0)
 
 | Area | Workflow |
 | --- | --- |
@@ -44,7 +44,19 @@ Select **ERP Integration → Mock SAP**, then open the ready-to-push fragment in
 
 The application is a single HTML file with JavaScript and browser storage. There is no backend, real authentication, concurrent editing, transactional database or live ERP integration. ERP tasks and documents are simulated locally; production authentication, durable idempotency, inbound sync and backorder reconfirmation are not implemented. Spreadsheet recognition is rule-based and supports a limited set of layouts. The planning calendar and data are fixed demo examples (December 2026 and Q1 2027). Weekly-to-monthly aggregation uses the ISO week's Thursday; production deployments need a business calendar and proper date-level actuals. Capacity shortfalls, order matching and revenue estimates are simplified.
 
-The next step is to separate the calculation engine from the UI and test the business rules independently before introducing a database.
+## Architecture Foundation — v0.8.0
+
+All 19 business pages are retained. The modular sources in `src/` now build the zero-runtime-dependency HTML. Four independent core modules cover metrics/PSI, allocation, trading and the ERP mock. The local read-only `GTMOS` facade supports queries and detached simulations. Batch allocation and trading approval use guarded candidate-state commits; other legacy writes remain to be migrated. The UI still shares a classic script scope; this is not a full security or backend refactor.
+
+```sh
+python3 build.py
+node --test tests/core.test.cjs
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_regression.py
+```
+
+The browser regression uses the frozen v0.7 HTML under `tests/fixtures/` to compare actual calculation results; the local source package also supports a JSON baseline fixture. See [Architecture](docs/ARCHITECTURE.md) and [local verification results](tests/TEST_RESULTS.txt). The 7 unit tests and 40 browser checks passed locally. The CI configuration is included but remote results must be checked separately. For local storage migration, back up v0.7 data first; the old key is preserved where available on the same origin.
 
 ## Feedback and contributions
 

@@ -1,0 +1,95 @@
+GTM OS v0.8.0 — locally executed verification
+Runtime: Node 22 + headless Chromium / Playwright. Storage injected.
+TAP version 13
+# Subtest: DOS uses forward consumption and marks truncated horizon
+ok 1 - DOS uses forward consumption and marks truncated horizon
+  ---
+  duration_ms: 1.140253
+  type: 'test'
+  ...
+# Subtest: gross margin recomputed from weighted net revenue, fund commitment separate
+ok 2 - gross margin recomputed from weighted net revenue, fund commitment separate
+  ---
+  duration_ms: 0.271828
+  type: 'test'
+  ...
+# Subtest: series stock is conserved, aggregate does not double count supply
+ok 3 - series stock is conserved, aggregate does not double count supply
+  ---
+  duration_ms: 0.756747
+  type: 'test'
+  ...
+# Subtest: mock lost response is recoverable and duplicate reference idempotent
+ok 4 - mock lost response is recoverable and duplicate reference idempotent
+  ---
+  duration_ms: 0.419921
+  type: 'test'
+  ...
+# Subtest: mock validation rejection does not create remote document
+ok 5 - mock validation rejection does not create remote document
+  ---
+  duration_ms: 1.135516
+  type: 'test'
+  ...
+# Subtest: allocator respects channel reservations, due dates and ERP backorders
+ok 6 - allocator respects channel reservations, due dates and ERP backorders
+  ---
+  duration_ms: 1.147524
+  type: 'test'
+  ...
+# Subtest: ERP duplicate reference with a different quantity is rejected
+ok 7 - ERP duplicate reference with a different quantity is rejected
+  ---
+  duration_ms: 0.250557
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.512286
+PASS fresh startup + state invariants
+PASS render Overview
+PASS render Annual BP
+PASS render Product Trading
+PASS render Data Hub
+PASS render Order Tracker
+PASS render Inventory
+PASS render Allocation Engine
+PASS render Supply & Allocation
+PASS render Supply Planning
+PASS render Demand Planning
+PASS render Commercial Calendar
+PASS render PSI Workspace
+PASS render S&OP Workspace
+PASS render Planning Accuracy
+PASS render SMR
+PASS render Exceptions
+PASS render Product Master
+PASS render ERP Integration
+PASS render Settings & Imports
+PASS v0.7 baseline PSI/fund/lifecycle/source exact match
+PASS v0.7 storage migration is non-destructive
+PASS read-only API returns detached copies
+PASS unknown version rejected
+PASS new snapshot isolates actual history and hub state
+PASS failed transaction rolls back without committing
+PASS allocation preview/commit preserves PO and source quantity
+PASS trade scenario baseline parity & isolation
+PASS scenario API matches UI calculation without mutating state
+PASS scenario appears in PSI version picker
+PASS approval writes draft once and preserves scenario
+PASS repeat approval cannot double spend
+PASS ERP timeout retains unknown task and one remote record
+PASS partial ATP reconciliation conserves inventory and PO
+PASS no duplicate ERP push on backorder
+PASS frozen plan blocks writes
+PASS promotion text HTML escaping
+PASS CSV formula injection guard
+PASS invalid storage isolated, not overwritten
+PASS no browser page exceptions
+40 browser regression checks passed

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0 — Architecture Foundation
+
+- Retains all 19 v0.7 business pages; extracts independent metrics, allocation, trading and mock ERP engines and organizes feature source files with deterministic single-HTML build.
+- Replaces dynamic function reassignment with explicit dependencies and a single bootstrap path; introduces guarded candidate-state commits for batch allocation and trading approval.
+- Adds detached read-only GTMOS queries and scenario simulation, stronger snapshot isolation, non-destructive same-origin v0.7 storage migration, data validation and targeted escaping/CSV hardening.
+- Adds Node unit tests, Chromium browser regression, frozen v0.7 reference HTML, architecture documentation and CI configuration. Locally verified 7 unit tests and 40 browser checks; hosted CI not yet verified.
+- Limits: incremental refactor, shared legacy UI scope, incomplete transaction coverage and security audit, no live ERP, multi-market support, real authorization or AI.
+
 ## v0.7.0 — ERP integration ready
 
 - Includes v0.6 product lifecycle cockpit, lifecycle targets, category trade fund, PSI-linked trading scenarios and post-promotion review.

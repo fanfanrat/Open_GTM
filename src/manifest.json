@@ -1,0 +1,19 @@
+[
+  "core/metrics.js",
+  "core/erp-mock.js",
+  "core/allocation.js",
+  "core/trading.js",
+  "app/config.js",
+  "app/state.js",
+  "features/psi-and-planning.js",
+  "features/order-legacy-and-supply.js",
+  "features/performance-and-settings.js",
+  "features/data-hub.js",
+  "features/capacity.js",
+  "features/fulfillment.js",
+  "features/po-intake.js",
+  "features/inventory-commercial.js",
+  "features/trading.js",
+  "features/erp.js",
+  "app/bootstrap.js"
+]
