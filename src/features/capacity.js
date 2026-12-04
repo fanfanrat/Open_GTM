@@ -76,7 +76,7 @@ function capEdit(id, v) {
         render();
         return;
     }
-    if (q - pegged(D, l) < allocated(D, r.id) && !confirm('Reduce unpegged channel allocations to fit revised capacity? A, B, C priority order is used in this demo.')) {
+    if (q - pegged(D, l) < allocated(D, r.id) && !uiConfirm('Reduce unpegged channel allocations to fit revised capacity? A, B, C priority order is used in this demo.')) {
         render();
         return;
     }

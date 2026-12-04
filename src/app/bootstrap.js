@@ -209,6 +209,7 @@ function render() {
     document.getElementById('crumb').textContent = page;
     document.getElementById('status').textContent = storageOK ? 'Local storage' : 'Session only';
     document.getElementById('app').innerHTML = (loadWarning ? `<div class="banner">${esc(loadWarning)}</div>` : '') + pages[page](view()) + `<div class="foot">GTM OS Prototype 0.8.0 · Architecture Foundation · Synthetic France workspace · Planning cycle 2026-W49 · ${filter.v === 'draft' ? 'Live draft' : filter.v + ' frozen'} · Updated ${new Date(D.updated).toLocaleString()} · Not connected to SAP</div>`;
+    applyUiLanguage();
     let fresh = document.getElementById('psiscroll');
     if (fresh && scroll) {
         fresh.scrollLeft = scroll[0];

@@ -1,4 +1,6 @@
 [
+  "app/i18n-zh.js",
+  "app/i18n.js",
   "core/metrics.js",
   "core/erp-mock.js",
   "core/allocation.js",

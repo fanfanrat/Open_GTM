@@ -205,7 +205,7 @@ async function importForecast() {
     }
 }
 function resetDemo() {
-    if (!confirm('Reset all local changes, published versions and decisions?'))
+    if (!uiConfirm('Reset all local changes, published versions and decisions?'))
         return;
     loadWarning = '';
     D = createDemoState();

@@ -231,7 +231,7 @@ function fxBatchPush() {
     let rows = fxRows(D).filter(x => FX.selected.includes(x.p.id));
     if (!rows.length || rows.length !== FX.selected.length || rows.some(({ o, p }) => !erpEligible(o, p, 'createSalesOrder')))
         return notify('Select eligible ready fragments', true);
-    if (!confirm('Queue ' + rows.length + ' local mock tasks for review?'))
+    if (!uiConfirm('Queue ' + rows.length + ' local mock tasks for review?'))
         return;
     for (let { o, p } of rows)
         erpQueue(o.id, p.id, 'createSalesOrder', true);

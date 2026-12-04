@@ -385,7 +385,7 @@ function tdApprove(id) {
         return notify('Only feasible nonempty simulations can be approved', true);
     if (s.signature !== tdFingerprint(D))
         return notify('Live data changed since simulation. Rerun before approval.', true);
-    if (!confirm('Apply this scenario to the live draft and reserve additional trade spend? Published versions remain unchanged.' + (s.warning ? '\n\nWarning: ' + s.warning : '')))
+    if (!uiConfirm('Apply this scenario to the live draft and reserve additional trade spend? Published versions remain unchanged.' + (s.warning ? '\n\nWarning: ' + s.warning : '')))
         return;
     if (!commitDraft(next => {
         let scenario = next.trade.scenarios.find(x => x.id === id);

@@ -7,6 +7,7 @@ function orderPage(d) {
 }
 function drawer(title, body) {
     document.getElementById('overlay').innerHTML = `<div class="drawerback" onclick="if(event.target===this)closeDrawer()"><div class="drawer"><button class="close" onclick="closeDrawer()">✕</button><h2>${esc(title)}</h2>${body}</div></div>`;
+    uiLocalize(document.getElementById('overlay'));
 }
 function closeDrawer() {
     document.getElementById('overlay').innerHTML = '';

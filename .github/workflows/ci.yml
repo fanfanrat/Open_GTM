@@ -17,3 +17,4 @@ jobs:
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_regression.py
+      - run: python tests/i18n_regression.py

@@ -129,7 +129,7 @@ function nChangeRoute(id, days, cost) {
         render();
         return;
     }
-    if (!confirm('Recalculate open supply dates? Confirmed physical / pushed / shipped fragments are protected. Unexecuted planned lines may move later.')) {
+    if (!uiConfirm('Recalculate open supply dates? Confirmed physical / pushed / shipped fragments are protected. Unexecuted planned lines may move later.')) {
         render();
         return;
     }
@@ -472,7 +472,7 @@ function nAliasSave(f) {
     change('Customer SKU mapping', k + ' → ' + v.s);
 }
 function nAliasDelete(k) {
-    if (!needDraft() || !confirm('Remove this customer alias? Existing imported records remain unchanged.'))
+    if (!needDraft() || !uiConfirm('Remove this customer alias? Existing imported records remain unchanged.'))
         return;
     delete D.hub.aliases[k];
     change('Customer SKU mapping removed', k);

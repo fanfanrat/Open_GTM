@@ -331,7 +331,7 @@ function fxBatchPushManual() {
         notify('Selection changed; select eligible lines again', true);
         return;
     }
-    if (!confirm('Record push for ' + rs.length + ' fragments? No ERP action will be sent.'))
+    if (!uiConfirm('Record push for ' + rs.length + ' fragments? No ERP action will be sent.'))
         return;
     for (let { o, p } of rs) {
         p.exec = 'Pushed';

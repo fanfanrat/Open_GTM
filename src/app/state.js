@@ -68,6 +68,7 @@ function notify(msg, error = false) {
     let el = document.getElementById('toast');
     el.className = 'toast' + (error ? ' error' : '');
     el.textContent = msg;
+    uiLocalize(el);
     clearTimeout(notify.t);
     notify.t = setTimeout(() => {
         el.className = '';

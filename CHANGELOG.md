@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0 — Bilingual interface update
+
+- Add English / Simplified Chinese switching across the existing 19 business pages with a separately persisted language preference.
+- Introduce standalone Chinese UI resources, reversible display-only translation, and explicit rendering hooks for page, drawer, toast and confirmation dialogs.
+- Keep business state, calculation engines, option values, ERP identifiers and canonical import/export fields unchanged. Untranslated dynamic messages fall back to English.
+- Local verification: 7 core tests, 40 existing browser checks and 27 localization checks passed. Add localization regression to CI. See [localization notes](docs/LOCALIZATION.md).
+
 ## v0.8.0 — Architecture Foundation
 
 - Retains all 19 v0.7 business pages; extracts independent metrics, allocation, trading and mock ERP engines and organizes feature source files with deterministic single-HTML build.

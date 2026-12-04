@@ -14,6 +14,7 @@ function poDirty() {
     let v = document.getElementById('poValidation');
     if (v)
         v.textContent = 'Changes made. Preview & validate again before importing.';
+        uiLocalize(v);
 }
 function poSet(k, v) {
     PI[k] = v;

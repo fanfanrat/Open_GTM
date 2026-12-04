@@ -16,6 +16,8 @@ GTM OS is my attempt to connect those workflows in a single tool. It is not inte
 
 Download the repository and open `index.html` in Chrome or Edge. No server, account or installation is required. The demo comes with fictional products, channels and orders. Changes are saved in browser storage when available.
 
+Use the language selector at the top right to switch between **English** and **简体中文** without resetting the workspace. The language preference is stored separately from business data. See [interface localization](docs/LOCALIZATION.md).
+
 **Please use synthetic data only.** This is a prototype, not a secure enterprise environment.
 
 ![Supply planning workspace](screenshots/supply-planning.png)
